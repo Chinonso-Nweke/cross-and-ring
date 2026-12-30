@@ -1,1 +1,1 @@
-window.TTT_API = "";
+window.TTT_API = "https://crossring-api.onrender.com";
