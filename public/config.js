@@ -1,0 +1,1 @@
+window.TTT_API = "";
