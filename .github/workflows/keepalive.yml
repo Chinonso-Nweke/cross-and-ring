@@ -1,0 +1,13 @@
+# Keeps the free game server awake from 06:00 to 22:59 Nigerian time (05:00-21:59 UTC)
+# so the first player of the day does not wait for it to start. Free hours are limited,
+# so it is allowed to sleep overnight.
+name: keep-alive
+on:
+  schedule:
+    - cron: "*/10 5-21 * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --max-time 100 --retry 3 --retry-delay 10 https://crossring-api.onrender.com/health

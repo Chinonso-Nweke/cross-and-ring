@@ -102,8 +102,7 @@
   }
   function withWake(label, fn) {
     S.busy = true; S.msg = ""; render();
-    var slow = setTimeout(function () { S.msg = "Waking the game server. This can take up to a minute the first time..."; render(); }, 4000);
-    return fn().catch(function (e) { S.msg = e.name === "TimeoutError" ? "The game server did not answer. Try again." : (e.message || "Could not reach the game server."); }).then(function () { clearTimeout(slow); S.busy = false; render(); });
+    return fn().catch(function (e) { S.msg = e.name === "TimeoutError" ? "The game server did not answer. Try again." : (e.message || "Could not reach the game server."); }).then(function () { S.busy = false; render(); });
   }
   function createRoom() { withWake("Creating", function () { return call("POST", "/api/rooms", null, 90000).then(openRoom); }); }
   function joinRoom(code) {
@@ -145,7 +144,7 @@
       '<button class="primary" data-act="cpu">Start</button></section>' +
       '<section class="card"><h2>Two players, one phone</h2><button class="primary" data-act="local">Pass and play</button></section>' +
       '<section class="card"><h2>Play a friend online</h2>' + (online
-        ? '<button class="primary" data-act="create"' + (S.busy ? " disabled" : "") + '>Create a room</button>' +
+        ? '<button class="primary" data-act="create"' + (S.busy ? " disabled" : "") + '>' + (S.busy ? "Connecting..." : "Create a room") + '</button>' +
           '<div class="row"><input id="code" inputmode="text" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="CODE" aria-label="Room code"><button data-act="join" style="flex:none"' + (S.busy ? " disabled" : "") + '>Join</button></div>' +
           '<p class="note">You get a link to send. No sign-up, nothing personal is stored.</p>'
         : '<p class="note">Online play is not set up on this copy of the game.</p>') + '</section>' +
